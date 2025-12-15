@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para o Amor da Minha Vida 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <h1>💖 Para Você, Meu Amor 💖</h1>
+
+    <p class="texto">
+      Desde que você entrou na minha vida, tudo ficou mais bonito.
+      Esse site é só uma pequena forma de mostrar o quanto eu te amo.
+    </p>
+
+    <!-- VÍDEO -->
+    <section class="video-area">
+      <video controls autoplay loop muted>
+        <source src="imagens/video.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
+      </video>
+    </section>
+
+    <!-- CONTADOR -->
+    <section class="contador" id="contador"></section>
+
+    <!-- CARROSSEL DE FOTOS -->
+   <section class="carrossel">
+  <img src="imagens/foto1.jpeg" class="ativo">
+  <img src="imagens/foto2.jpeg">
+  <img src="imagens/foto3.jpeg">
+  <img src="imagens/foto4.jpeg">
+  <img src="imagens/foto5.jpeg">
+  <img src="imagens/foto6.jpeg">
+  <img src="imagens/foto7.jpeg">
+  <img src="imagens/foto8.jpeg">
+  <img src="imagens/foto9.jpeg">
+  <img src="imagens/foto10.jpeg">
+  <img src="imagens/foto11.jpeg">
+  <img src="imagens/foto12.jpeg">
+  <img src="imagens/foto13.jpeg">
+  <img src="imagens/foto14.jpeg">
+</section>
+
+
+    <p class="final">
+      Eu te amo hoje, amanhã e para sempre ❤️
+    </p>
+
+  </main>
+
+  <script>
+    /* CONTADOR */
+    const inicio = new Date("2021-12-10T00:00:00");
+
+    function atualizarContador() {
+      const agora = new Date();
+      const diff = agora - inicio;
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diff / (1000 * 60)) % 60);
+
+      document.getElementById("contador").innerHTML =
+        `⏳ Estamos juntos há <strong>${dias}</strong> dias,
+         <strong>${horas}</strong> horas e
+         <strong>${minutos}</strong> minutos 💕`;
+    }
+
+    setInterval(atualizarContador, 1000);
+    atualizarContador();
+
+    /* CARROSSEL */
+    const imagens = document.querySelectorAll('.carrossel img');
+    let index = 0;
+
+    setInterval(() => {
+      imagens[index].classList.remove('ativo');
+      index = (index + 1) % imagens.length;
+      imagens[index].classList.add('ativo');
+    }, 3000);
+  </script>
+
+</body>
+</html>
